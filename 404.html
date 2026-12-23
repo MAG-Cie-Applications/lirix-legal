@@ -15,24 +15,26 @@ nav a{margin-right:16px}
 </style>
 </head>
 <body>
-<nav><a href="/">Lirix</a> · <a href="/legal/privacy/">Privacy</a> · <a href="/legal/terms/">Terms</a></nav>
+<nav><a href="/lirix-legal/">Lirix</a> · <a href="/lirix-legal/legal/privacy/">Privacy</a> · <a href="/lirix-legal/legal/terms/">Terms</a></nav>
 <div id="app">
 <h1>Lirix</h1>
 <p>Page introuvable. / Page not found.</p>
-<p><a href="/">Retour à l'accueil / Back home</a></p>
+<p><a href="/lirix-legal/">Retour à l'accueil / Back home</a></p>
 </div>
 <script>
   // GitHub Pages serves this file for ANY unmatched path — including
   // /i/<code> and /invite/<code>, the app's invite links. When the app
   // isn't installed, iOS/Android fall through to the browser here instead
-  // of opening it. Detect that case client-side and show an install CTA
+  // of opening it (there are no verified App Links). Detect that case client-side and show an install CTA
   // instead of a bare 404 — tapping the same invite link again once the
   // app is installed lets the native Universal/App Link take over.
-  var m = location.pathname.match(/^\/(?:i|invite)\/([A-Za-z0-9]{4,12})\/?$/);
+  var m = location.pathname.match(/\/(?:i|invite)\/([A-Za-z0-9]{4,12})\/?$/);
   if (m) {
     document.getElementById('app').innerHTML =
       '<h1>Lirix</h1>' +
-      '<p>Tu as été invité·e sur Lirix. Installe l\'app, puis retape ce lien pour rejoindre ton ami.</p>' +
+      '<p>Tu as été invité·e sur Lirix.</p>' +
+      '<p><a class="btn" href="lirix://invite/' + m[1] + '">Ouvrir dans Lirix / Open in Lirix</a></p>' +
+      '<p>Pas encore l\'app ? Installe-la, puis retape ce lien.</p>' +
       '<p><a class="btn" href="https://play.google.com/store/apps/details?id=app.lirix.client">▶ Google Play</a></p>' +
       '<p style="margin-top:48px">You were invited to Lirix. Install the app, then open this link again to join your friend.</p>' +
       '<p><a class="btn" href="https://play.google.com/store/apps/details?id=app.lirix.client">▶ Google Play</a></p>';
